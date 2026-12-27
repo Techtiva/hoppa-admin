@@ -1,0 +1,13 @@
+# Additions for running two or more servers behind a load balancer (README,
+# "Several servers behind a load balancer"). Use it on every node together with the
+# main file:
+#   docker compose -f docker-compose.yml -f docker-compose.cluster.yml up -d --build
+services:
+  server:
+    environment:
+      NODE_ID: ${NODE_ID:?set NODE_ID in .env (unique per server, e.g. hoppa1)}
+      NODE_URL: ${NODE_URL:?set NODE_URL in .env (this server's private address, e.g. http://10.1.2.11:8080)}
+    # The other nodes reach this one directly on its private address. Bind to
+    # that address only, and let the firewall allow it from the other nodes only.
+    ports:
+      - "${NODE_BIND:?set NODE_BIND in .env (this server's private IP)}:8080:8080"

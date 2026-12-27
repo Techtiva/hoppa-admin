@@ -1,0 +1,121 @@
+{
+  "_meta": {
+    "name": "English",
+    "locale": "en-GB"
+  },
+  "auth": {
+    "notSignedIn": "Not signed in",
+    "adminOnly": "Requires administrator permissions",
+    "setupRequired": "Create the first administrator first"
+  },
+  "request": {
+    "invalid": "Invalid request",
+    "invalidId": "Invalid ID",
+    "internal": "Internal error"
+  },
+  "device": {
+    "notFoundId": "There is no device with that ID",
+    "notFound": "The device does not exist",
+    "noEditPermission": "Your role may not edit clients",
+    "offline": "The device is not connected"
+  },
+  "group": {
+    "unknown": "Unknown client group",
+    "nameRequired": "Enter a group name",
+    "nameTaken": "A group with that name already exists",
+    "invalidId": "Invalid group ID"
+  },
+  "connect": {
+    "idDigits": "A device ID has 9 digits",
+    "pinDigits": "The PIN may only contain digits",
+    "locked": "Too many wrong PINs – try again in {{minutes}} min",
+    "noPermission": "Your role may not connect to clients",
+    "disconnected": "The device disconnected",
+    "noAnswer": "The device did not answer",
+    "wrongPin": "Wrong PIN",
+    "failed": "The device could not start the session",
+    "noDesktop": "No user is signed in on the device"
+  },
+  "pin": {
+    "revealDisabled": "Showing PINs is turned off on the server",
+    "noPermission": "Your role may not show PINs"
+  },
+  "role": {
+    "nameRequired": "Enter a name for the role",
+    "invalidId": "Invalid role ID",
+    "lastAdmin": "There must be at least one administrator role",
+    "default": {
+      "admin": "Administrator",
+      "it": "IT technicians",
+      "voo": "Care technicians"
+    }
+  },
+  "user": {
+    "invalid": "Invalid user",
+    "invalidId": "Invalid user ID",
+    "exists": "The user already exists",
+    "unknownRoleOrGroup": "Unknown role or client group",
+    "cannotDisableSelf": "You cannot disable yourself",
+    "cannotRemoveOwnAdmin": "You cannot remove your own administrator role",
+    "cannotDeleteSelf": "You cannot delete yourself",
+    "badUsername": "The username may contain lowercase letters, digits and . _ @ - (2–64 characters)",
+    "weakPassword": "The password must be at least {{min}} characters and must not be the username or \"admin\"",
+    "notLocal": "Only local accounts have a password here",
+    "wrongCurrentPassword": "The current password is wrong",
+    "nameRequired": "Enter a display name.",
+    "emailRequired": "Enter a valid e-mail address.",
+    "methodRequired": "Choose at least one sign-in method.",
+    "passwordRequired": "Set a password for local sign-in.",
+    "emailTaken": "Another account already has this e-mail address."
+  },
+  "notice": {
+    "length": "The message must be 1–{{max}} characters",
+    "noGroups": "Choose at least one client group"
+  },
+  "cluster": {
+    "unreachable": "The server node could not be reached"
+  },
+  "authSettings": {
+    "badProviderID": "Invalid provider ID \"{{id}}\": use 2–31 lowercase letters, digits and dashes, unique",
+    "providerIncomplete": "The provider \"{{name}}\" needs a client ID, a client secret and an issuer URL (or tenant ID for Entra ID) before it can be enabled",
+    "ldapIncomplete": "LDAP needs a server URL, a base DN and a user filter containing {username}",
+    "samlIncomplete": "SAML needs the IdP metadata, as a URL or pasted XML",
+    "noMethod": "At least one sign-in method must stay enabled",
+    "syncIncomplete": "LDAP sync needs at least one OU or group to read users from.",
+    "syncOff": "Switch on LDAP and LDAP sync, and save, first.",
+    "syncRunning": "A sync is already running. Try again in a moment."
+  },
+  "login": {
+    "missing": "Enter username and password",
+    "locked": "Too many failed sign-ins – try again in {{minutes}} min",
+    "wrong": "Wrong username or password",
+    "disabled": "The account is disabled",
+    "noRole": "The account has no role. Ask an administrator for access.",
+    "denied": "Your account has no role. Check your group membership or ask an administrator.",
+    "failed": "Sign-in failed",
+    "directoryUnavailable": "The directory could not be reached. Try again or contact an administrator.",
+    "noaccount": "There is no Hoppa account for you, or it may not sign in this way. Ask an administrator."
+  },
+  "system": {
+    "badDeviceRetention": "Device retention must be 0 (keep forever) to 3650 days.",
+    "badAILimits": "Check the AI limits: retention 1–3650 days, 1–10000 questions per hour, 100–64000 output tokens.",
+    "badBaseURL": "{{url}} is not a valid http(s) URL.",
+    "badModel": "Model \"{{model}}\" is invalid or listed twice.",
+    "noModel": "Add at least one model before turning on the AI assistant.",
+    "keyMissing": "Models from {{provider}} need its API key.",
+    "badNoticeFrom": "The notice sender must be 1–60 characters.",
+    "badProvider": "The AI provider \"{{name}}\" is invalid or listed twice.",
+    "baseURLRequired": "\"{{name}}\" needs the server's base URL.",
+    "azureResource": "\"{{name}}\" needs the Azure resource name (or an endpoint URL).",
+    "enrollKeyShort": "The enrollment key must be 16 to 200 characters."
+  },
+  "installer": {
+    "nameRequired": "Give the installer a name (at most 128 characters).",
+    "badOptions": "PIN length must be 4 to 8 and the frame rate 0 to 60.",
+    "badCA": "The CA certificate must be in PEM format (-----BEGIN CERTIFICATE-----).",
+    "bundleTooLarge": "The release bundle is too large (at most 300 MB).",
+    "badBundle": "This is not an agent release bundle: {{error}}",
+    "noRelease": "Upload an agent release bundle first.",
+    "noMSI": "MSI files can only be built when the server has msitools (the Docker image does) and the release has an MSI recipe."
+  }
+}

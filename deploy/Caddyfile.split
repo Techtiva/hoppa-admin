@@ -1,0 +1,45 @@
+# Split ports (docker-compose.split.yml): agents on 443, the management
+# console on 8443, so the firewall can open them to different networks.
+# Same settings as deploy/Caddyfile otherwise.
+{
+	admin off
+	servers {
+		trusted_proxies static {$HOPPA_TRUSTED_PROXIES:127.0.0.1/32}
+		trusted_proxies_strict
+	}
+}
+
+# Agents only: open to all client networks. Nothing of the console answers here.
+{$HOPPA_SITE_ADDRESS}:443 {
+	tls {$HOPPA_TLS}
+
+	@agent path /api/agent/* /ws/agent /ws/agent/session /healthz
+	handle @agent {
+		reverse_proxy server:8080 {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+# Management: console, technician API, viewer and sign-in. Open to IT only.
+{$HOPPA_SITE_ADDRESS}:8443 {
+	tls {$HOPPA_TLS}
+
+	@core path /api/core/* /ws/viewer /saml/* /logout /healthz
+	handle @core {
+		reverse_proxy server:8080 {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+	@agent path /api/agent/* /ws/agent /ws/agent/session
+	handle @agent {
+		respond 404
+	}
+	handle {
+		encode zstd gzip
+		reverse_proxy web:3000
+	}
+}

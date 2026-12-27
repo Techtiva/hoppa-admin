@@ -1,0 +1,10 @@
+# Agents on 443, management console on 8443 (README, "Separate ports for
+# agents and management"). Set PUBLIC_URL to the :8443 address, then:
+#   docker compose -f docker-compose.yml -f docker-compose.split.yml up -d --build
+# Combine with docker-compose.cluster.yml by adding it as a third -f.
+services:
+  caddy:
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./deploy/Caddyfile.split:/etc/caddy/Caddyfile:ro

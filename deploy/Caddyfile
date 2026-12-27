@@ -1,0 +1,33 @@
+{
+	admin off
+	# Behind a layer 7 load balancer (see README) set
+	# HOPPA_TRUSTED_PROXIES to its addresses so the real client IP reaches the
+	# session log. Strict mode reads X-Forwarded-For from the right, so a
+	# client cannot spoof its address by sending the header itself.
+	servers {
+		trusted_proxies static {$HOPPA_TRUSTED_PROXIES:127.0.0.1/32}
+		trusted_proxies_strict
+	}
+}
+
+{$HOPPA_SITE_ADDRESS} {
+	# "internal" = Caddy's own CA (testing); for production mount the
+	# corporate certificate into ./certs and set
+	# HOPPA_TLS="/certs/server.crt /certs/server.key"
+	tls {$HOPPA_TLS}
+
+	# Agents, the relay, SAML and the core API go to the Go server ...
+	@core path /api/core/* /api/agent/* /ws/* /saml/* /logout /healthz
+	handle @core {
+		reverse_proxy server:8080 {
+			# Only the resolved client address, never a client-supplied chain.
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+
+	# ... everything else is the Next.js console (including its /api routes).
+	handle {
+		encode zstd gzip
+		reverse_proxy web:3000
+	}
+}

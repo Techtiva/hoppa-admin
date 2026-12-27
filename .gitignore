@@ -1,0 +1,8 @@
+.env
+/certs/
+/config/
+/dist/
+*.exe
+/.data/
+saml-sp.key
+saml-sp.crt

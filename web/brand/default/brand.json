@@ -1,0 +1,19 @@
+{
+  "name": "Hoppa",
+  "nameAccent": "",
+  "tagline": "Remote support",
+  "appName": "",
+  "organization": "",
+  "colors": {
+    "primary": "#3B5BDB",
+    "primaryDark": "#2B44A8",
+    "secondary": "#0C8599",
+    "secondaryLight": "#66D9E8",
+    "warning": "#B08900",
+    "warningLight": "#FFE8A3",
+    "divider": "#D0D7E2"
+  },
+  "orgLogo": null,
+  "favicon": null,
+  "defaultLanguage": "en"
+}

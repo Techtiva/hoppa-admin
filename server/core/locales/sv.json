@@ -1,0 +1,121 @@
+{
+  "_meta": {
+    "name": "Svenska",
+    "locale": "sv-SE"
+  },
+  "auth": {
+    "notSignedIn": "Inte inloggad",
+    "adminOnly": "Kräver administratörsbehörighet",
+    "setupRequired": "Skapa den första administratören först"
+  },
+  "request": {
+    "invalid": "Ogiltig förfrågan",
+    "invalidId": "Ogiltigt id",
+    "internal": "Internt fel"
+  },
+  "device": {
+    "notFoundId": "Det finns ingen enhet med det ID:t",
+    "notFound": "Enheten finns inte",
+    "noEditPermission": "Din roll får inte redigera klienter",
+    "offline": "Enheten är inte ansluten"
+  },
+  "group": {
+    "unknown": "Okänd klientgrupp",
+    "nameRequired": "Ange ett gruppnamn",
+    "nameTaken": "Det finns redan en grupp med det namnet",
+    "invalidId": "Ogiltigt grupp-id"
+  },
+  "connect": {
+    "idDigits": "Enhets-ID består av 9 siffror",
+    "pinDigits": "PIN-koden får bara innehålla siffror",
+    "locked": "För många felaktiga PIN-koder – försök igen om {{minutes}} min",
+    "noPermission": "Din roll får inte ansluta till klienter",
+    "disconnected": "Enheten kopplades från",
+    "noAnswer": "Enheten svarade inte",
+    "wrongPin": "Fel PIN-kod",
+    "failed": "Enheten kunde inte starta sessionen",
+    "noDesktop": "Ingen användare är inloggad på enheten"
+  },
+  "pin": {
+    "revealDisabled": "Visning av PIN-kod är avstängd på servern",
+    "noPermission": "Din roll får inte visa PIN-koder"
+  },
+  "role": {
+    "nameRequired": "Ange ett namn på rollen",
+    "invalidId": "Ogiltigt roll-id",
+    "lastAdmin": "Det måste finnas minst en administratörsroll",
+    "default": {
+      "admin": "Administratör",
+      "it": "IT-tekniker",
+      "voo": "VoO-tekniker"
+    }
+  },
+  "user": {
+    "invalid": "Ogiltig användare",
+    "invalidId": "Ogiltigt användar-id",
+    "exists": "Användaren finns redan",
+    "unknownRoleOrGroup": "Okänd roll eller klientgrupp",
+    "cannotDisableSelf": "Du kan inte inaktivera dig själv",
+    "cannotRemoveOwnAdmin": "Du kan inte ta bort din egen administratörsroll",
+    "cannotDeleteSelf": "Du kan inte ta bort dig själv",
+    "badUsername": "Användarnamnet får innehålla gemener, siffror och . _ @ - (2–64 tecken)",
+    "weakPassword": "Lösenordet måste ha minst {{min}} tecken och får inte vara användarnamnet eller \"admin\"",
+    "notLocal": "Bara lokala konton har ett lösenord här",
+    "wrongCurrentPassword": "Nuvarande lösenord är fel",
+    "nameRequired": "Ange ett visningsnamn.",
+    "emailRequired": "Ange en giltig e-postadress.",
+    "methodRequired": "Välj minst en inloggningsmetod.",
+    "passwordRequired": "Ange ett lösenord för lokal inloggning.",
+    "emailTaken": "Ett annat konto har redan den här e-postadressen."
+  },
+  "notice": {
+    "length": "Meddelandet måste vara 1–{{max}} tecken",
+    "noGroups": "Välj minst en klientgrupp"
+  },
+  "cluster": {
+    "unreachable": "Servernoden kunde inte nås"
+  },
+  "authSettings": {
+    "badProviderID": "Ogiltigt leverantörs-ID \"{{id}}\": använd 2–31 gemener, siffror och bindestreck, unikt",
+    "providerIncomplete": "Leverantören \"{{name}}\" behöver klient-ID, klienthemlighet och issuer-URL (eller tenant-ID för Entra ID) innan den kan aktiveras",
+    "ldapIncomplete": "LDAP behöver en server-URL, en bas-DN och ett användarfilter som innehåller {username}",
+    "samlIncomplete": "SAML behöver IdP-metadata, som URL eller inklistrad XML",
+    "noMethod": "Minst en inloggningsmetod måste vara aktiverad",
+    "syncIncomplete": "LDAP-synk behöver minst en OU eller grupp att läsa användare från.",
+    "syncOff": "Slå på LDAP och LDAP-synk och spara först.",
+    "syncRunning": "En synk pågår redan. Försök igen om en stund."
+  },
+  "login": {
+    "missing": "Ange användarnamn och lösenord",
+    "locked": "För många misslyckade inloggningar – försök igen om {{minutes}} min",
+    "wrong": "Fel användarnamn eller lösenord",
+    "disabled": "Kontot är inaktiverat",
+    "noRole": "Kontot har ingen roll. Be en administratör om behörighet.",
+    "denied": "Ditt konto har ingen roll. Kontrollera ditt gruppmedlemskap eller be en administratör.",
+    "failed": "Inloggningen misslyckades",
+    "directoryUnavailable": "Katalogen kunde inte nås. Försök igen eller kontakta en administratör.",
+    "noaccount": "Det finns inget Hoppa-konto för dig, eller så får det inte logga in på det här sättet. Kontakta en administratör."
+  },
+  "system": {
+    "badDeviceRetention": "Gallringen av enheter måste vara 0 (behåll alltid) till 3650 dagar.",
+    "badAILimits": "Kontrollera AI-gränserna: lagring 1–3650 dagar, 1–10000 frågor per timme, 100–64000 svarstoken.",
+    "badBaseURL": "{{url}} är inte en giltig http(s)-URL.",
+    "badModel": "Modellen \"{{model}}\" är ogiltig eller finns två gånger.",
+    "noModel": "Lägg till minst en modell innan du slår på AI-assistenten.",
+    "keyMissing": "Modeller från {{provider}} behöver dess API-nyckel.",
+    "badNoticeFrom": "Avsändaren för driftinformation måste vara 1–60 tecken.",
+    "badProvider": "AI-leverantören \"{{name}}\" är ogiltig eller finns två gånger.",
+    "baseURLRequired": "\"{{name}}\" behöver serverns bas-URL.",
+    "azureResource": "\"{{name}}\" behöver Azure-resursens namn (eller en endpoint-URL).",
+    "enrollKeyShort": "Registreringsnyckeln måste vara 16 till 200 tecken."
+  },
+  "installer": {
+    "nameRequired": "Ge installationsprogrammet ett namn (högst 128 tecken).",
+    "badOptions": "Kodens längd måste vara 4 till 8 och bildfrekvensen 0 till 60.",
+    "badCA": "CA-certifikatet måste vara i PEM-format (-----BEGIN CERTIFICATE-----).",
+    "bundleTooLarge": "Releasepaketet är för stort (högst 300 MB).",
+    "badBundle": "Det här är inget releasepaket för agenten: {{error}}",
+    "noRelease": "Ladda först upp ett releasepaket för agenten.",
+    "noMSI": "MSI-filer kan bara byggas när servern har msitools (Docker-avbildningen har det) och releasen har ett MSI-recept."
+  }
+}
